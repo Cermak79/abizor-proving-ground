@@ -2,7 +2,7 @@
 
 import unittest
 
-from wordsmith import initials, reverse_words, slugify, snake_case, truncate, word_count
+from wordsmith import count_vowels, initials, reverse_words, slugify, snake_case, truncate, word_count
 
 
 class SlugifyTest(unittest.TestCase):
@@ -77,3 +77,11 @@ class WordCountTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CountVowelsTest(unittest.TestCase):
+    def test_counts_vowels_case_insensitive(self) -> None:
+        self.assertEqual(count_vowels("Abizor"), 3)
+
+    def test_empty_text_has_no_vowels(self) -> None:
+        self.assertEqual(count_vowels(""), 0)

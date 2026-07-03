@@ -49,3 +49,8 @@ def initials(text: str) -> str:
 def word_count(text: str) -> int:
     """Return the number of whitespace-separated words in ``text``."""
     return len(text.split())
+
+
+def count_vowels(text: str) -> int:
+    """Return the number of vowel characters in ``text``, case-insensitive."""
+    return sum(1 for char in text.lower() if char in "aeiou")
