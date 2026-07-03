@@ -1,6 +1,7 @@
 """Wordsmith: a tiny string utility library used as the proving-ground seed."""
 
 from wordsmith.core import (
+    count_vowels,
     initials,
     reverse_words,
     slugify,
@@ -10,6 +11,7 @@ from wordsmith.core import (
 )
 
 __all__ = [
+    "count_vowels",
     "initials",
     "reverse_words",
     "slugify",
