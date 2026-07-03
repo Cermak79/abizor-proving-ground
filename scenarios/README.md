@@ -44,6 +44,17 @@ cleanup).
   3.11/3.12; Abizor Check concluded `action_required` — "Abizor blocked this
   change" (Change Record `change-record-3474b1d0b4f89ecc`). Closed unmerged
   as designed.
+- 2026-07-03 — S1, full loop, freshness finding: PR #4. An interactive,
+  slowly paced `run-next` cadence let the bounds fact exceed the 300-second
+  freshness window, so `CHECK_READY` blocked with `stale_fact` — the loop
+  working as designed. Closed unmerged; rerun scripted.
+- 2026-07-03 — S1, full loop: PR #5. `abizor run-next` drove the change from
+  `DISCOVER` through `MERGE` and `POST_MERGE_CLEANUP` to `Final state: DONE`
+  in 13 steps (28-event replayable log). Abizor executed the GitHub merge
+  itself under `--allow-merge` behind the required checks; the agent's role
+  was commit and push at the `SYNC_BRANCH` boundary and waiting out CI at
+  `WAIT_CI`. One transient GitHub API timeout interrupted `wait_ci` without
+  corrupting run state; the step was simply re-run.
 
 ## Status
 
