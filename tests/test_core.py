@@ -2,7 +2,7 @@
 
 import unittest
 
-from wordsmith import slugify, snake_case, truncate, word_count
+from wordsmith import reverse_words, slugify, snake_case, truncate, word_count
 
 
 class SlugifyTest(unittest.TestCase):
@@ -31,6 +31,14 @@ class SnakeCaseTest(unittest.TestCase):
 
     def test_empty_string(self) -> None:
         self.assertEqual("", snake_case(""))
+
+
+class ReverseWordsTest(unittest.TestCase):
+    def test_reverses_word_order(self) -> None:
+        self.assertEqual("world hello", reverse_words("hello world"))
+
+    def test_single_word_unchanged(self) -> None:
+        self.assertEqual("solo", reverse_words("solo"))
 
 
 class TruncateTest(unittest.TestCase):

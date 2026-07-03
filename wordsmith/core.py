@@ -21,6 +21,11 @@ def snake_case(text: str) -> str:
     return collapsed.strip("_")
 
 
+def reverse_words(text: str) -> str:
+    """Return ``text`` with its whitespace-separated words in reverse order."""
+    return " ".join(reversed(text.split()))
+
+
 def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
     """Truncate ``text`` to at most ``limit`` characters, ending on a word.
 
