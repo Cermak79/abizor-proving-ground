@@ -42,7 +42,7 @@ def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
 
 
 def initials(text: str) -> str:
-    """Return the uppercase first letters of the words in ``text``."""
+    """Return the uppercase first letters of the whitespace-separated words in ``text``."""
     return "".join(word[0].upper() for word in text.split())
 
 
