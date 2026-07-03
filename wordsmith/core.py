@@ -14,6 +14,13 @@ def slugify(text: str) -> str:
     return collapsed.strip("-")
 
 
+def snake_case(text: str) -> str:
+    """Return a lowercase, underscore-separated version of ``text``."""
+    lowered = text.lower()
+    collapsed = _SLUG_STRIP.sub("_", lowered)
+    return collapsed.strip("_")
+
+
 def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
     """Truncate ``text`` to at most ``limit`` characters, ending on a word.
 
