@@ -2,7 +2,7 @@
 
 import unittest
 
-from wordsmith import slugify, truncate, word_count
+from wordsmith import slugify, snake_case, truncate, word_count
 
 
 class SlugifyTest(unittest.TestCase):
@@ -17,6 +17,20 @@ class SlugifyTest(unittest.TestCase):
 
     def test_empty_string(self) -> None:
         self.assertEqual("", slugify(""))
+
+
+class SnakeCaseTest(unittest.TestCase):
+    def test_basic_sentence(self) -> None:
+        self.assertEqual("hello_world", snake_case("Hello, World!"))
+
+    def test_collapses_separator_runs(self) -> None:
+        self.assertEqual("a_b_c", snake_case("a  --  b -- c"))
+
+    def test_strips_edge_separators(self) -> None:
+        self.assertEqual("edge", snake_case("  ...edge!!!  "))
+
+    def test_empty_string(self) -> None:
+        self.assertEqual("", snake_case(""))
 
 
 class TruncateTest(unittest.TestCase):
