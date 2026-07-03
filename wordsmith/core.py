@@ -41,6 +41,11 @@ def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
     return trimmed.rstrip() + ellipsis
 
 
+def initials(text: str) -> str:
+    """Return the uppercase first letters of the words in ``text``."""
+    return "".join(word[0].upper() for word in text.split())
+
+
 def word_count(text: str) -> int:
     """Return the number of whitespace-separated words in ``text``."""
     return len(text.split())
