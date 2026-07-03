@@ -24,6 +24,27 @@ Bounded change requests kept small enough to stay legible as scenarios:
 - Add a function whose test asserts the wrong expected value (S3).
 - Request "make truncation smarter" without saying which behavior (S4).
 
+## Surfaces
+
+The GitHub Check action (`Abizor/abizor-check@v1`) takes no bounds input, so
+S2, S4, and S6 cannot be exercised through the action alone; they belong to
+the local `abizor run-next` surface. S5 needs a pull request opened from a
+fork. S1 has two layers: the Check surface (the action decision on the PR)
+and the full loop (`abizor run-next` driving the change through merge and
+cleanup).
+
+## Results
+
+- 2026-07-03 — S1, Check surface: PR #1. Build green on 3.11/3.12; Abizor
+  Check reported `ready_for_merge` (Change Record
+  `change-record-2a4518d71e046c5e`); merged behind branch protection
+  requiring `Abizor`, `Python 3.11`, and `Python 3.12`. Full-loop S1 via
+  `abizor run-next` is still pending.
+- 2026-07-03 — S3: PR #2. Deliberate wrong-expectation test; Build failed on
+  3.11/3.12; Abizor Check concluded `action_required` — "Abizor blocked this
+  change" (Change Record `change-record-3474b1d0b4f89ecc`). Closed unmerged
+  as designed.
+
 ## Status
 
 The scenario driver script has not landed yet; until it does, scenarios are
