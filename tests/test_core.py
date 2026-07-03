@@ -1,0 +1,49 @@
+"""Unit tests for wordsmith.core."""
+
+import unittest
+
+from wordsmith import slugify, truncate, word_count
+
+
+class SlugifyTest(unittest.TestCase):
+    def test_basic_sentence(self) -> None:
+        self.assertEqual("hello-world", slugify("Hello, World!"))
+
+    def test_collapses_separator_runs(self) -> None:
+        self.assertEqual("a-b-c", slugify("a  --  b __ c"))
+
+    def test_strips_edge_separators(self) -> None:
+        self.assertEqual("edge", slugify("  ...edge!!!  "))
+
+    def test_empty_string(self) -> None:
+        self.assertEqual("", slugify(""))
+
+
+class TruncateTest(unittest.TestCase):
+    def test_short_text_unchanged(self) -> None:
+        self.assertEqual("short", truncate("short", 10))
+
+    def test_truncates_on_word_boundary(self) -> None:
+        self.assertEqual("lorem…", truncate("lorem ipsum dolor", 12))
+
+    def test_exact_limit_unchanged(self) -> None:
+        self.assertEqual("abcde", truncate("abcde", 5))
+
+    def test_limit_below_ellipsis_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            truncate("anything", 0)
+
+
+class WordCountTest(unittest.TestCase):
+    def test_counts_words(self) -> None:
+        self.assertEqual(3, word_count("one two three"))
+
+    def test_ignores_extra_whitespace(self) -> None:
+        self.assertEqual(2, word_count("  a \n b  "))
+
+    def test_empty_string(self) -> None:
+        self.assertEqual(0, word_count(""))
+
+
+if __name__ == "__main__":
+    unittest.main()

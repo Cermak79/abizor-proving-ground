@@ -1,0 +1,21 @@
+name: Abizor PR Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: write
+
+jobs:
+  abizor-pr-check:
+    name: Abizor PR Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Abizor PR check
+        id: abizor
+        uses: Abizor/abizor-check@v1
+        with:
+          verification-command: python3 -m unittest discover
+          github-token: ${{ github.token }}

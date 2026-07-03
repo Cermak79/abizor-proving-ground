@@ -1,0 +1,34 @@
+"""Core string utilities for the wordsmith seed library."""
+
+from __future__ import annotations
+
+import re
+
+_SLUG_STRIP = re.compile(r"[^a-z0-9]+")
+
+
+def slugify(text: str) -> str:
+    """Return a lowercase, hyphen-separated slug of ``text``."""
+    lowered = text.lower()
+    collapsed = _SLUG_STRIP.sub("-", lowered)
+    return collapsed.strip("-")
+
+
+def truncate(text: str, limit: int, ellipsis: str = "…") -> str:
+    """Truncate ``text`` to at most ``limit`` characters, ending on a word.
+
+    The ellipsis counts toward the limit. Text shorter than the limit is
+    returned unchanged.
+    """
+    if limit < len(ellipsis):
+        raise ValueError("limit must be at least the ellipsis length")
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - len(ellipsis)]
+    trimmed = cut.rsplit(" ", 1)[0] if " " in cut else cut
+    return trimmed.rstrip() + ellipsis
+
+
+def word_count(text: str) -> int:
+    """Return the number of whitespace-separated words in ``text``."""
+    return len(text.split())
