@@ -54,3 +54,9 @@ def word_count(text: str) -> int:
 def count_vowels(text: str) -> int:
     """Return the number of vowel characters in ``text``, case-insensitive."""
     return sum(1 for char in text.lower() if char in "aeiou")
+
+
+def is_palindrome(text: str) -> bool:
+    """Return whether ``text`` reads the same backward and forward."""
+    normalized = _SLUG_STRIP.sub("", text.lower())
+    return normalized == normalized[::-1]
