@@ -90,6 +90,22 @@ cleanup).
   blocker at a time; `guard_patch` fails while the working tree still holds
   the same change as the patch file (the operator must stash before the
   guard step) and the CLI reports the failure without its cause.
+- 2026-07-04 — S6, CLI repair replay validation: PR #13. Using local Abizor
+  core source at `58519c7` (not a package/action release), `abizor run-next`
+  drove a palindrome utility change to `CHECK_READY`, where a simulated
+  long CI wait produced a stale fact cascade. The cascade was repaired only
+  through `abizor record-fact`: `pull-request` returned blocked on stale
+  `ci`, `ci` returned blocked on stale `bounds`, `bounds` returned blocked
+  on stale `authority`, and `authority` returned `allowed` at `CHECK_READY`.
+  No engine API repair was used. The same event log then continued through
+  `check_ready`, `merge_pr --allow-merge`, and `post_merge_cleanup
+  --allow-cleanup` to `Final state: DONE`; PR #13 merged as
+  `411a97f`. The merge-boundary log has 32 events including 4 accepted
+  `FactRecorded` CLI repairs; the delivery log has 36 events and replays to
+  done. `abizor verify-record` passed for the merge-boundary event log,
+  manifest, Change Record JSON/Markdown, and final delivery event log. CLI
+  transcript and artifacts were captured under `/tmp/abizor-s6-cli-repair/`
+  during validation and are operational, not a proof archive.
 
 ## Status
 
