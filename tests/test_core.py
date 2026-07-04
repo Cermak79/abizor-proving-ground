@@ -2,7 +2,16 @@
 
 import unittest
 
-from wordsmith import count_vowels, initials, reverse_words, slugify, snake_case, truncate, word_count
+from wordsmith import (
+    count_vowels,
+    initials,
+    is_palindrome,
+    reverse_words,
+    slugify,
+    snake_case,
+    truncate,
+    word_count,
+)
 
 
 class SlugifyTest(unittest.TestCase):
@@ -85,3 +94,14 @@ class CountVowelsTest(unittest.TestCase):
 
     def test_empty_text_has_no_vowels(self) -> None:
         self.assertEqual(count_vowels(""), 0)
+
+
+class IsPalindromeTest(unittest.TestCase):
+    def test_plain_palindrome(self) -> None:
+        self.assertTrue(is_palindrome("level"))
+
+    def test_ignores_case_and_punctuation(self) -> None:
+        self.assertTrue(is_palindrome("Never odd or even."))
+
+    def test_rejects_non_palindrome(self) -> None:
+        self.assertFalse(is_palindrome("abizor"))
