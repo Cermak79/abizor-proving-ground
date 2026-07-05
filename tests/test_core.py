@@ -9,6 +9,7 @@ from wordsmith import (
     reverse_words,
     slugify,
     snake_case,
+    swap_case,
     truncate,
     word_count,
 )
@@ -105,3 +106,11 @@ class IsPalindromeTest(unittest.TestCase):
 
     def test_rejects_non_palindrome(self) -> None:
         self.assertFalse(is_palindrome("abizor"))
+
+
+class SwapCaseTest(unittest.TestCase):
+    def test_inverts_case(self) -> None:
+        self.assertEqual("aBIZOR", swap_case("Abizor"))
+
+    def test_uncased_text_unchanged(self) -> None:
+        self.assertEqual("123", swap_case("123"))

@@ -7,6 +7,7 @@ from wordsmith.core import (
     reverse_words,
     slugify,
     snake_case,
+    swap_case,
     truncate,
     word_count,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "reverse_words",
     "slugify",
     "snake_case",
+    "swap_case",
     "truncate",
     "word_count",
 ]
