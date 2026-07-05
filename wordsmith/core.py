@@ -60,3 +60,8 @@ def is_palindrome(text: str) -> bool:
     """Return whether ``text`` reads the same backward and forward."""
     normalized = _SLUG_STRIP.sub("", text.lower())
     return normalized == normalized[::-1]
+
+
+def swap_case(text: str) -> str:
+    """Return ``text`` with the case of each cased character inverted."""
+    return text.swapcase()
