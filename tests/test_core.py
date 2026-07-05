@@ -9,6 +9,7 @@ from wordsmith import (
     reverse_words,
     slugify,
     snake_case,
+    title_case,
     squeeze_spaces,
     swap_case,
     truncate,
@@ -123,3 +124,11 @@ class SqueezeSpacesTest(unittest.TestCase):
 
     def test_strips_edges(self) -> None:
         self.assertEqual("word", squeeze_spaces("  word  "))
+
+
+class TitleCaseTest(unittest.TestCase):
+    def test_capitalizes_words(self) -> None:
+        self.assertEqual("Hello World", title_case("hello world"))
+
+    def test_normalizes_whitespace(self) -> None:
+        self.assertEqual("A B", title_case(" a\t b "))

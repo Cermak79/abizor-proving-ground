@@ -70,3 +70,8 @@ def swap_case(text: str) -> str:
 def squeeze_spaces(text: str) -> str:
     """Return ``text`` with runs of whitespace collapsed to single spaces."""
     return " ".join(text.split())
+
+
+def title_case(text: str) -> str:
+    """Return ``text`` with each whitespace-separated word capitalized."""
+    return " ".join(word.capitalize() for word in text.split())
