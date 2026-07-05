@@ -8,7 +8,7 @@ _SLUG_STRIP = re.compile(r"[^a-z0-9]+")
 
 
 def slugify(text: str) -> str:
-    """Return a lowercase, hyphen-separated slug of ``text``."""
+    """Return a lowercase, hyphen-separated URL slug of ``text``."""
     lowered = text.lower()
     collapsed = _SLUG_STRIP.sub("-", lowered)
     return collapsed.strip("-")
