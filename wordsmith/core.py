@@ -65,3 +65,8 @@ def is_palindrome(text: str) -> bool:
 def swap_case(text: str) -> str:
     """Return ``text`` with the case of each cased character inverted."""
     return text.swapcase()
+
+
+def squeeze_spaces(text: str) -> str:
+    """Return ``text`` with runs of whitespace collapsed to single spaces."""
+    return " ".join(text.split())
