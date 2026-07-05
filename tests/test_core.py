@@ -9,6 +9,7 @@ from wordsmith import (
     reverse_words,
     slugify,
     snake_case,
+    squeeze_spaces,
     swap_case,
     truncate,
     word_count,
@@ -114,3 +115,11 @@ class SwapCaseTest(unittest.TestCase):
 
     def test_uncased_text_unchanged(self) -> None:
         self.assertEqual("123", swap_case("123"))
+
+
+class SqueezeSpacesTest(unittest.TestCase):
+    def test_collapses_runs_of_whitespace(self) -> None:
+        self.assertEqual("a b c", squeeze_spaces("a \t b \n  c"))
+
+    def test_strips_edges(self) -> None:
+        self.assertEqual("word", squeeze_spaces("  word  "))
